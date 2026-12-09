@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+<link rel="stylesheet" href="animation.css">
 :root{--ink:#100020;--deep:#080012;--panel:#1b082d;--panel2:#211035;--line:#55316c;--white:#fff;--muted:#d0bfd9;--purple:#B020E0;--lav:#d7a2ed;--glow:rgba(176,32,224,.28);--max:1420px}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:var(--deep);color:var(--white);font:17px/1.7 'Open Sans',sans-serif;overflow-x:hidden}h1,h2,h3{font-family:Montserrat,sans-serif;letter-spacing:-.025em}a{color:var(--lav);text-decoration:none}a:hover{color:#fff;text-decoration:underline}.mono{font-family:'Roboto Mono',monospace}.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
 nav{position:sticky;top:0;z-index:50;background:rgba(12,0,22,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(176,32,224,.28)}nav .wrap{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{font:800 1.18rem Montserrat,sans-serif;white-space:nowrap;color:#fff;letter-spacing:.02em}.brand span{color:#d95cff}nav ul{display:flex;gap:clamp(12px,1.8vw,26px);list-style:none;align-items:center;justify-content:flex-end;flex-wrap:wrap}nav ul a{font-size:.98rem;color:#d3c4dc;font-weight:600}nav ul a:hover{color:#fff;text-decoration:none}.nav-cv{border:1px solid var(--purple);border-radius:8px;padding:9px 14px;color:#f0c8ff!important}
@@ -44,6 +45,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
 @media(max-width:980px){nav .wrap{align-items:flex-start;padding:16px 0;flex-direction:column}nav ul{justify-content:flex-start}.hero-grid{grid-template-columns:1fr}.terminal{justify-self:start;max-width:720px}.hero{padding-top:55px}.stat-row{margin-top:38px}}@media(max-width:620px){.wrap{width:min(100% - 36px,var(--max))}nav ul{gap:10px 16px}nav ul a{font-size:.9rem}.hero{padding:44px 0}.hero h1{font-size:2.8rem}.hero .role{font-size:1rem}.terminal{padding:18px;font-size:.8rem}.stat-row{gap:20px 30px}.stat{min-width:115px}section{padding:54px 0}}
 </style>
 </head>
+  <script src="animation.js"></script>
 <body>
 
 <nav>
