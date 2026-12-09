@@ -27,8 +27,52 @@ html { scroll-behavior: smooth; }
   mask-image: linear-gradient(to bottom, black, transparent 88%);
   animation: grid-drift 24s linear infinite;
 }
-.hero::before {
-  animation: hero-glow 9s ease-in-out infinite alternate;
+/* Animated cybersecurity dot background */
+.hero:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 8% -5% -20% 0;
+
+    background-image: radial-gradient(
+        circle,
+        rgba(213, 140, 255, 0.8) 1.1px,
+        transparent 1.6px
+    );
+
+    background-size: 22px 22px;
+
+    mask-image: radial-gradient(
+        ellipse at 46% 52%,
+        #000 0%,
+        transparent 70%
+    );
+
+    opacity: 0.45;
+
+    transform: perspective(600px) rotateX(22deg) scale(1.15);
+
+    animation: dotWave 9s ease-in-out infinite;
+}
+
+/* Gentle up-and-down wave */
+@keyframes dotWave {
+    0%, 100% {
+        transform: perspective(600px) rotateX(22deg) scale(1.15) translateY(0);
+        background-position: 0 0;
+    }
+
+    50% {
+        transform: perspective(600px) rotateX(22deg) scale(1.15) translateY(-18px);
+        background-position: 0 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero:before {
+        animation: none;
+    }
+}
 }
 @keyframes grid-drift {
   from { transform: translate3d(0,0,0); }
