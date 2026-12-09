@@ -156,3 +156,17 @@ nav ul a:hover::after, nav ul a:focus-visible::after {
     transform: none;
   }
 }
+/* Keep the name clearly visible */
+.hero h1 {
+    color: #ffffff !important;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 span {
+    color: #d95cff !important;
+    background: linear-gradient(90deg, #d95cff, #a62be0 55%, #e5b5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
