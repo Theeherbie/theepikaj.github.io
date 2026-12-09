@@ -86,3 +86,83 @@ body > *:not(#vt-wave-background) {
         display: none;
     }
 }
+/* ==========================================
+   VETRI TEC – DARK THEME + SOUND WAVE LAYER
+========================================== */
+
+html,
+body {
+    background: #090713 !important;
+    color: #f5f1ff;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Full-page transparent animation layer */
+#vt-wave-background {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    pointer-events: none;
+    z-index: -1 !important;
+    opacity: 0.35 !important;
+    background: transparent !important;
+}
+
+/* Keep all content readable above the animation */
+.nav,
+.hero,
+.section,
+.section-wrap,
+.stats,
+.company-section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Restore dark section backgrounds */
+.section,
+section {
+    background: rgba(9, 7, 19, 0.72) !important;
+    color: #f5f1ff;
+}
+
+/* Restore readable paragraph text */
+.about-main p,
+.section-intro,
+.timeline-item p,
+.credential-card p,
+.company-copy,
+.hero-lede {
+    color: #aaa2bd !important;
+}
+
+/* Keep Theepika's name visible */
+.hero h1 {
+    color: #ffffff !important;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        100deg,
+        #d95cff,
+        #a62be0,
+        #ed4aa6
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    #vt-wave-background {
+        display: none !important;
+    }
+}
