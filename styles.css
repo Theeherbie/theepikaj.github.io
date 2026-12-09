@@ -1,6 +1,6 @@
 
 /* ==========================================
-   VETRI TEC - FULL PAGE ANIMATED SOUND WAVE
+   VETRI TEC — FULL-PAGE SOUND WAVE THEME
 ========================================== */
 
 :root {
@@ -9,89 +9,10 @@
     --wave-cyan: #59e4e5;
 }
 
-/* Base page background */
+/* Dark page foundation */
 html,
 body {
-    background: #090713;
-}
-
-/* Full-screen animated canvas */
-#vt-wave-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.48;
-}
-
-/* Keep website content above the animation */
-body > *:not(#vt-wave-background) {
-    position: relative;
-    z-index: 1;
-}
-
-/* Preserve the original hero name in white */
-.hero h1 {
-    color: #ffffff !important;
-    position: relative;
-    z-index: 2;
-}
-
-/* Gradient only on the highlighted name */
-.hero h1 span {
-    background: linear-gradient(
-        100deg,
-        #c084fc 0%,
-        #ed4aa6 60%,
-        #59e4e5 110%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-}
-
-/* Keep the hero background translucent */
-.hero {
-    background: transparent;
-}
-
-/* Remove any old static hero dot pattern */
-.hero::before {
-    display: none;
-}
-
-/* Let the animated wave remain visible through sections */
-.section,
-.company-section,
-.contact-section {
-    background: transparent;
-}
-
-/* Preserve readable content panels */
-.about-aside,
-.expert-card,
-.credential-card,
-.company-panel,
-.book-panel {
-    backdrop-filter: blur(5px);
-}
-
-/* Respect accessibility preferences */
-@media (prefers-reduced-motion: reduce) {
-    #vt-wave-background {
-        display: none;
-    }
-}
-/* ==========================================
-   VETRI TEC – DARK THEME + SOUND WAVE LAYER
-========================================== */
-
-html,
-body {
+    min-height: 100%;
     background: #090713 !important;
     color: #f5f1ff;
 }
@@ -99,9 +20,10 @@ body {
 body {
     position: relative;
     isolation: isolate;
+    overflow-x: hidden;
 }
 
-/* Full-page transparent animation layer */
+/* Animated canvas — behind all page content */
 #vt-wave-background {
     position: fixed !important;
     inset: 0 !important;
@@ -110,57 +32,75 @@ body {
     display: block;
     pointer-events: none;
     z-index: -1 !important;
-    opacity: 0.35 !important;
+    opacity: 0.42;
     background: transparent !important;
 }
 
-/* Keep all content readable above the animation */
-.nav,
-.hero,
-.section,
-.section-wrap,
-.stats,
-.company-section,
-footer {
+/* Keep all website content above the wave */
+body > *:not(#vt-wave-background) {
     position: relative;
     z-index: 1;
 }
 
-/* Restore dark section backgrounds */
-.section,
-section {
-    background: rgba(9, 7, 19, 0.72) !important;
-    color: #f5f1ff;
+/* Navigation */
+.nav {
+    background: rgba(9, 7, 19, 0.90);
+    backdrop-filter: blur(18px);
 }
 
-/* Restore readable paragraph text */
+/* Hero background */
+.hero {
+    background: transparent !important;
+}
+
+/* Theepika's name must remain readable */
+.hero h1 {
+    color: #ffffff !important;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        100deg,
+        #c084fc 0%,
+        #ed4aa6 60%,
+        #59e4e5 110%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* Transparent sections so the wave can be seen */
+.section,
+.company-section,
+.contact-section {
+    background: transparent !important;
+}
+
+/* Preserve contrast in content cards */
+.about-aside,
+.expert-card,
+.credential-card,
+.company-panel,
+.book-panel {
+    background-color: rgba(18, 14, 32, 0.86);
+    backdrop-filter: blur(8px);
+}
+
+/* Readable paragraph text */
 .about-main p,
 .section-intro,
 .timeline-item p,
 .credential-card p,
 .company-copy,
 .hero-lede {
-    color: #aaa2bd !important;
+    color: #aaa2bd;
 }
 
-/* Keep Theepika's name visible */
-.hero h1 {
-    color: #ffffff !important;
-}
-
-.hero h1 span {
-    background: linear-gradient(
-        100deg,
-        #d95cff,
-        #a62be0,
-        #ed4aa6
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* Respect reduced-motion preferences */
+/* Respect accessibility settings */
 @media (prefers-reduced-motion: reduce) {
     #vt-wave-background {
         display: none !important;
