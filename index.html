@@ -1,57 +1,842 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100020">
+<meta name="description" content="Theepika Jayasekaran — Founder & CEO of Vetri Tec Solutions, Cybersecurity Researcher, Ethical Hacker and Digital Forensics Investigator.">
 <title>Theepika Jayasekaran | Cybersecurity Researcher & Founder</title>
+
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
+
+<!-- Animation stylesheet: keep outside the style tag -->
 <link rel="stylesheet" href="animation.css">
-:root{--ink:#100020;--deep:#080012;--panel:#1b082d;--panel2:#211035;--line:#55316c;--white:#fff;--muted:#d0bfd9;--purple:#B020E0;--lav:#d7a2ed;--glow:rgba(176,32,224,.28);--max:1420px}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:var(--deep);color:var(--white);font:17px/1.7 'Open Sans',sans-serif;overflow-x:hidden}h1,h2,h3{font-family:Montserrat,sans-serif;letter-spacing:-.025em}a{color:var(--lav);text-decoration:none}a:hover{color:#fff;text-decoration:underline}.mono{font-family:'Roboto Mono',monospace}.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
-nav{position:sticky;top:0;z-index:50;background:rgba(12,0,22,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(176,32,224,.28)}nav .wrap{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{font:800 1.18rem Montserrat,sans-serif;white-space:nowrap;color:#fff;letter-spacing:.02em}.brand span{color:#d95cff}nav ul{display:flex;gap:clamp(12px,1.8vw,26px);list-style:none;align-items:center;justify-content:flex-end;flex-wrap:wrap}nav ul a{font-size:.98rem;color:#d3c4dc;font-weight:600}nav ul a:hover{color:#fff;text-decoration:none}.nav-cv{border:1px solid var(--purple);border-radius:8px;padding:9px 14px;color:#f0c8ff!important}
-.hero{position:relative;isolation:isolate;min-height:650px;padding:76px 0 64px;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 12% 48%,rgba(176,32,224,.18),transparent 48%),linear-gradient(115deg,#100020 0%,#10051d 58%,#090014 100%)}.hero:before{content:"";position:absolute;z-index:-1;inset:8% -5% -20% 0;background-image:radial-gradient(circle,rgba(213,140,255,.8) 1.1px,transparent 1.6px);background-size:22px 22px;mask-image:radial-gradient(ellipse at 46% 52%,#000 0%,transparent 70%);opacity:.45;transform:perspective(600px) rotateX(22deg) scale(1.15)}.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr);gap:clamp(42px,6vw,100px);align-items:center;position:relative}.status{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(205,123,255,.5);border-radius:30px;padding:9px 18px;color:#e4b6ff;background:rgba(66,19,91,.28);font-size:.9rem;letter-spacing:.03em;margin-bottom:26px;box-shadow:0 0 25px var(--glow)}.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#d95cff;box-shadow:0 0 12px #d95cff}.hero h1{font-size:clamp(2.8rem,5.4vw,5.25rem);line-height:1.04;font-weight:800;max-width:780px;margin-bottom:20px}.hero h1 span{display:block;background:linear-gradient(90deg,#d95cff,#a62be0 55%,#e5b5ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero .role{color:#d7a2ed;font-size:1.15rem;margin-bottom:22px}.hero .lede{color:#cdbbd7;max-width:720px;font-size:1.12rem;line-height:1.85}.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 21px;border-radius:8px;font-weight:700;font-size:1rem;border:1px solid var(--line);transition:.2s}.btn.primary{background:linear-gradient(110deg,#B020E0,#7e20b5);border-color:#c44df0;color:#fff;box-shadow:0 8px 28px rgba(176,32,224,.25)}.btn.ghost{background:rgba(255,255,255,.035);color:#f6e9ff}.btn:hover{transform:translateY(-2px);text-decoration:none;filter:brightness(1.1)}
-.terminal{border:1px solid rgba(176,32,224,.5);background:rgba(10,4,20,.92);border-radius:18px;padding:24px 26px;box-shadow:0 24px 80px rgba(0,0,0,.42),0 0 40px rgba(176,32,224,.1);max-width:610px;justify-self:end;width:100%;font: .92rem/1.75 'Roboto Mono',monospace;color:#d9c7e5}.terminal-top{display:flex;gap:8px;padding-bottom:18px;border-bottom:1px solid #342044;margin-bottom:18px}.terminal-top i{width:11px;height:11px;border-radius:50%;background:#c86be9}.terminal-top i:nth-child(2){background:#9a58c4}.terminal-top i:nth-child(3){background:#6f3e91}.prompt{color:#d95cff}.terminal .output{color:#e5b5ff;margin:5px 0 15px}.codebox{background:#08040f;border:1px solid #2c1a3b;border-radius:9px;padding:15px;margin:9px 0 16px;overflow-wrap:anywhere}.codebox .key{color:#bd85db}.codebox .value{color:#e4b4ff}.terminal .success{color:#d7a2ed;margin-top:6px}.terminal a{color:#e4b4ff;text-decoration:underline}.stat-row{display:flex;gap:clamp(24px,4vw,60px);flex-wrap:wrap;margin-top:52px;padding-top:25px;border-top:1px solid rgba(176,32,224,.28)}.stat .num{font:800 2rem Montserrat,sans-serif;color:#fff}.stat .label{font-size:.9rem;color:#c8b3d3}
-section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:linear-gradient(180deg,rgba(28,9,43,.35),transparent)}section h2{font-size:clamp(1.6rem,2.6vw,2.15rem);margin-bottom:10px;color:#fff}section .section-sub{color:var(--muted);font-size:1.02rem;margin-bottom:30px;max-width:75ch}section p{color:#e0d3e8;font-size:1.06rem}#about p{max-width:85ch}#about p+p{margin-top:15px}.badge-row,.tag-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.badge,.tag{font: .86rem 'Roboto Mono',monospace;border:1px solid #59356f;background:rgba(176,32,224,.08);border-radius:5px;padding:6px 10px;color:#e8c5f8}.skills-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}.skill-group h3{font-size:1.08rem;color:#d99af5;margin-bottom:12px}.project{padding:22px 0;border-top:1px solid rgba(176,32,224,.22)}.project:first-of-type{border-top:0;padding-top:0}.project h3{font-size:1.15rem;color:#f0dafa}.project p{color:var(--muted);margin-top:5px;font-size:1rem}.timeline{position:relative;padding-left:26px}.timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:#69417c}.timeline-item{position:relative;padding:0 0 25px}.timeline-item:before{content:"";position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:#d95cff;box-shadow:0 0 12px #d95cff}.timeline-item h3{font-size:1.08rem}.timeline-item .meta{color:#d99af5;font:.86rem 'Roboto Mono',monospace;margin:4px 0}.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.info-card{border:1px solid #4a2c5e;border-radius:12px;padding:20px;background:rgba(31,12,47,.55)}.info-card h3{font-size:1.08rem;margin-bottom:8px;color:#efdcf8}.info-card p{font-size:.98rem;color:var(--muted)}.info-card a{overflow-wrap:anywhere}.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.contact-item{padding:18px;border:1px solid #4a2c5e;border-radius:10px;background:rgba(31,12,47,.4)}.contact-item .label{color:#c49bd7;font:.82rem 'Roboto Mono',monospace}.contact-item .value{margin-top:5px;overflow-wrap:anywhere;font-size:1rem}footer{padding:26px 0;color:#bba8c7;font-size:.9rem;text-align:center}
 
-/* ---- Recognition section (03 / RECOGNITION) ---- */
-.rec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
-.rec-num{font:800 1.1rem 'Roboto Mono',monospace;color:#d95cff;letter-spacing:.08em}
-.rec-title{font-size:clamp(1.6rem,2.6vw,2.15rem);color:#fff;line-height:1.15}
-.rec-disclaimer{color:#bba8c7;font-size:.94rem;margin:12px 0 30px;max-width:80ch}
-.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.rec-card{display:flex;gap:16px;align-items:flex-start;border:1px solid #4a2c5e;border-radius:12px;padding:16px 18px;background:rgba(31,12,47,.55)}
-.rec-card .idx{font:500 .86rem 'Roboto Mono',monospace;color:#d99af5;min-width:2.2em;padding-top:3px}
-.rec-card h3{font-size:1.06rem;color:#f0dafa;margin-bottom:3px;line-height:1.3}
-.rec-card .sub{font-size:.9rem;color:var(--muted)}
-.rec-honors{margin-top:26px;border:1px solid #c44df0;border-radius:12px;padding:18px 20px;background:linear-gradient(110deg,rgba(176,32,224,.16),rgba(31,12,47,.55));box-shadow:0 0 30px rgba(176,32,224,.12)}
-.rec-honors .idx{font:500 .86rem 'Roboto Mono',monospace;color:#e4b4ff;letter-spacing:.08em;text-transform:uppercase}
-.rec-honors h3{font-size:1.12rem;color:#fff;margin:6px 0 3px}
-.rec-honors .sub{font-size:.95rem;color:var(--muted)}
+<style>
+:root {
+  --ink:#100020;
+  --deep:#080012;
+  --panel:#1b082d;
+  --panel2:#211035;
+  --line:#55316c;
+  --white:#fff;
+  --muted:#d0bfd9;
+  --purple:#B020E0;
+  --lav:#d7a2ed;
+  --glow:rgba(176,32,224,.28);
+  --max:1420px;
+}
 
-/* ---- Experience / Cert / Contact alignment fixes ---- */
-.tl-item{margin-bottom:2px}.tl-item .org{color:#e0d3e8;font-weight:600;font-size:1rem}.tl-item .dates{color:#d99af5;font:.86rem 'Roboto Mono',monospace;margin:3px 0 8px}.tl-item ul{list-style:none;padding-left:0}.tl-item ul li{position:relative;padding-left:18px;color:var(--muted);font-size:1rem;margin-bottom:5px}.tl-item ul li:before{content:"›";position:absolute;left:0;color:#d95cff}
-.cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.cert{border:1px solid #4a2c5e;border-radius:10px;padding:16px 18px;background:rgba(31,12,47,.5)}
-.cert h3{font-size:1rem;color:#efdcf8;line-height:1.35}
-.cert .issuer{color:var(--muted);font-size:.92rem;margin-top:3px}
-.cert .date{color:#d99af5;font:.82rem 'Roboto Mono',monospace;margin-top:6px}
-.contact-grid .field{color:#c49bd7;font:.82rem 'Roboto Mono',monospace;text-transform:uppercase;letter-spacing:.05em;margin-top:14px}
-.contact-grid .field:first-child{margin-top:0}
-.contact-grid .value{margin-top:4px;overflow-wrap:anywhere;font-size:1rem}
+* {box-sizing:border-box;margin:0;padding:0}
 
-@media(max-width:980px){nav .wrap{align-items:flex-start;padding:16px 0;flex-direction:column}nav ul{justify-content:flex-start}.hero-grid{grid-template-columns:1fr}.terminal{justify-self:start;max-width:720px}.hero{padding-top:55px}.stat-row{margin-top:38px}}@media(max-width:620px){.wrap{width:min(100% - 36px,var(--max))}nav ul{gap:10px 16px}nav ul a{font-size:.9rem}.hero{padding:44px 0}.hero h1{font-size:2.8rem}.hero .role{font-size:1rem}.terminal{padding:18px;font-size:.8rem}.stat-row{gap:20px 30px}.stat{min-width:115px}section{padding:54px 0}}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body {
+  background:var(--deep);
+  color:var(--white);
+  font:17px/1.7 'Open Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+h1,h2,h3 {
+  font-family:Montserrat,sans-serif;
+  letter-spacing:-.025em;
+}
+
+a {
+  color:var(--lav);
+  text-decoration:none;
+  transition:color .25s ease;
+}
+
+a:hover {
+  color:#fff;
+  text-decoration:underline;
+}
+
+.wrap {
+  width:min(var(--max),calc(100% - 64px));
+  margin:auto;
+}
+
+.mono {
+  font-family:'Roboto Mono',monospace;
+}
+
+/* NAVIGATION */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(12,0,22,.94);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(176,32,224,.28);
+}
+
+nav .wrap {
+  min-height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+}
+
+.brand {
+  font:800 1.18rem Montserrat,sans-serif;
+  white-space:nowrap;
+  color:#fff;
+}
+
+.brand span {color:#d95cff}
+
+nav ul {
+  display:flex;
+  gap:clamp(12px,1.8vw,26px);
+  list-style:none;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+}
+
+nav ul a {
+  font-size:.92rem;
+  color:#d3c4dc;
+  font-weight:600;
+  position:relative;
+}
+
+nav ul a::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#d95cff;
+  transition:width .3s ease;
+}
+
+nav ul a:hover::after,
+nav ul a.active::after {
+  width:100%;
+}
+
+.nav-cv {
+  border:1px solid var(--purple);
+  border-radius:8px;
+  padding:9px 14px;
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  isolation:isolate;
+  min-height:650px;
+  padding:76px 0 64px;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 48%,rgba(176,32,224,.2),transparent 48%),
+    linear-gradient(115deg,#100020 0%,#10051d 58%,#090014 100%);
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:8% -5% -20% 0;
+  background-image:
+    radial-gradient(circle,rgba(213,140,255,.8) 1.1px,transparent 1.6px);
+  background-size:22px 22px;
+  mask-image:radial-gradient(ellipse at 46% 52%,#000 0%,transparent 70%);
+  opacity:.45;
+  transform:perspective(600px) rotateX(22deg) scale(1.15);
+  animation:particleDrift 20s linear infinite;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:420px;
+  height:420px;
+  right:-100px;
+  top:10%;
+  border-radius:50%;
+  background:rgba(176,32,224,.1);
+  filter:blur(100px);
+  animation:glowPulse 6s ease-in-out infinite alternate;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr);
+  gap:clamp(42px,6vw,100px);
+  align-items:center;
+  position:relative;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid rgba(205,123,255,.5);
+  border-radius:30px;
+  padding:9px 18px;
+  color:#e4b6ff;
+  background:rgba(66,19,91,.28);
+  font-size:.9rem;
+  margin-bottom:26px;
+  box-shadow:0 0 25px var(--glow);
+}
+
+.status::before {
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#d95cff;
+  box-shadow:0 0 12px #d95cff;
+  animation:statusPulse 1.8s infinite;
+}
+
+.hero h1 {
+  font-size:clamp(2.8rem,5.4vw,5.25rem);
+  line-height:1.04;
+  font-weight:800;
+  max-width:780px;
+  margin-bottom:20px;
+}
+
+.hero h1 span {
+  display:block;
+  background:linear-gradient(90deg,#d95cff,#a62be0 55%,#e5b5ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero .role {
+  color:#d7a2ed;
+  font-size:1.15rem;
+  margin-bottom:22px;
+}
+
+.hero .lede {
+  color:#cdbbd7;
+  max-width:720px;
+  font-size:1.12rem;
+  line-height:1.85;
+}
+
+.cta-row {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 21px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:1rem;
+  border:1px solid var(--line);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+
+.btn.primary {
+  background:linear-gradient(110deg,#B020E0,#7e20b5);
+  border-color:#c44df0;
+  color:#fff;
+  box-shadow:0 8px 28px rgba(176,32,224,.25);
+}
+
+.btn.ghost {
+  background:rgba(255,255,255,.035);
+  color:#f6e9ff;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  text-decoration:none;
+  filter:brightness(1.12);
+  box-shadow:0 12px 32px rgba(176,32,224,.28);
+}
+
+/* TERMINAL */
+
+.terminal {
+  border:1px solid rgba(176,32,224,.5);
+  background:rgba(10,4,20,.92);
+  border-radius:18px;
+  padding:24px 26px;
+  box-shadow:0 24px 80px rgba(0,0,0,.42),0 0 40px rgba(176,32,224,.1);
+  max-width:610px;
+  justify-self:end;
+  width:100%;
+  font:.92rem/1.75 'Roboto Mono',monospace;
+  color:#d9c7e5;
+  position:relative;
+  overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+
+.terminal:hover {
+  transform:translateY(-7px);
+  border-color:#c44df0;
+  box-shadow:0 25px 80px rgba(0,0,0,.5),0 0 45px rgba(176,32,224,.22);
+}
+
+.terminal::before {
+  content:"";
+  position:absolute;
+  top:-100%;
+  left:0;
+  width:100%;
+  height:50%;
+  background:linear-gradient(transparent,rgba(176,32,224,.07),transparent);
+  animation:scan 7s linear infinite;
+  pointer-events:none;
+}
+
+.terminal-top {
+  display:flex;
+  gap:8px;
+  padding-bottom:18px;
+  border-bottom:1px solid #342044;
+  margin-bottom:18px;
+}
+
+.terminal-top i {
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#c86be9;
+}
+
+.terminal-top i:nth-child(2) {background:#9a58c4}
+.terminal-top i:nth-child(3) {background:#6f3e91}
+
+.prompt {color:#d95cff}
+
+.terminal .output {
+  color:#e5b5ff;
+  margin:5px 0 15px;
+}
+
+.codebox {
+  background:#08040f;
+  border:1px solid #2c1a3b;
+  border-radius:9px;
+  padding:15px;
+  margin:9px 0 16px;
+  overflow-wrap:anywhere;
+}
+
+.codebox .key {color:#bd85db}
+.codebox .value {color:#e4b4ff}
+
+.terminal .success {
+  color:#d7a2ed;
+  margin-top:6px;
+}
+
+/* STATISTICS */
+
+.stat-row {
+  display:flex;
+  gap:clamp(24px,4vw,60px);
+  flex-wrap:wrap;
+  margin-top:52px;
+  padding-top:25px;
+  border-top:1px solid rgba(176,32,224,.28);
+}
+
+.stat .num {
+  font:800 2rem Montserrat,sans-serif;
+  color:#fff;
+}
+
+.stat .label {
+  font-size:.9rem;
+  color:#c8b3d3;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding:76px 0;
+  border-bottom:1px solid rgba(176,32,224,.22);
+  background:linear-gradient(180deg,rgba(28,9,43,.35),transparent);
+}
+
+section h2 {
+  font-size:clamp(1.6rem,2.6vw,2.15rem);
+  margin-bottom:10px;
+  color:#fff;
+}
+
+section .section-sub {
+  color:var(--muted);
+  font-size:1.02rem;
+  margin-bottom:30px;
+  max-width:75ch;
+}
+
+section p {
+  color:#e0d3e8;
+  font-size:1.06rem;
+}
+
+#about p {max-width:85ch}
+#about p+p {margin-top:15px}
+
+/* SKILLS */
+
+.badge-row,.tag-list {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.badge,.tag {
+  font:.86rem 'Roboto Mono',monospace;
+  border:1px solid #59356f;
+  background:rgba(176,32,224,.08);
+  border-radius:5px;
+  padding:6px 10px;
+  color:#e8c5f8;
+  transition:all .25s ease;
+}
+
+.tag:hover,.badge:hover {
+  background:rgba(176,32,224,.25);
+  border-color:#d95cff;
+  transform:translateY(-3px);
+  box-shadow:0 5px 18px rgba(176,32,224,.18);
+}
+
+.skills-groups {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:28px;
+}
+
+.skill-group h3 {
+  font-size:1.08rem;
+  color:#d99af5;
+  margin-bottom:12px;
+}
+
+/* PROJECTS */
+
+.project {
+  padding:22px 0;
+  border-top:1px solid rgba(176,32,224,.22);
+}
+
+.project:first-of-type {
+  border-top:0;
+  padding-top:0;
+}
+
+.project h3 {
+  font-size:1.15rem;
+  color:#f0dafa;
+}
+
+.project p {
+  color:var(--muted);
+  margin-top:5px;
+  font-size:1rem;
+}
+
+/* EXPERIENCE */
+
+.timeline {
+  position:relative;
+  padding-left:26px;
+}
+
+.timeline::before {
+  content:"";
+  position:absolute;
+  left:6px;
+  top:6px;
+  bottom:6px;
+  width:1px;
+  background:#69417c;
+}
+
+.timeline-item {
+  position:relative;
+  padding:0 0 25px;
+}
+
+.timeline-item::before {
+  content:"";
+  position:absolute;
+  left:-24px;
+  top:7px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#d95cff;
+  box-shadow:0 0 12px #d95cff;
+}
+
+.timeline-item h3 {
+  font-size:1.08rem;
+}
+
+.timeline-item .org {
+  color:#e0d3e8;
+  font-weight:600;
+  font-size:1rem;
+}
+
+.timeline-item .dates {
+  color:#d99af5;
+  font:.86rem 'Roboto Mono',monospace;
+  margin:4px 0 8px;
+}
+
+.timeline-item ul {
+  list-style:none;
+}
+
+.timeline-item ul li {
+  position:relative;
+  padding-left:18px;
+  color:var(--muted);
+  font-size:1rem;
+  margin-bottom:5px;
+}
+
+.timeline-item ul li::before {
+  content:"›";
+  position:absolute;
+  left:0;
+  color:#d95cff;
+}
+
+/* CARDS */
+
+.card-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+
+.info-card {
+  border:1px solid #4a2c5e;
+  border-radius:12px;
+  padding:20px;
+  background:rgba(31,12,47,.55);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+
+.info-card:hover {
+  transform:translateY(-7px);
+  border-color:#c44df0;
+  box-shadow:0 15px 35px rgba(176,32,224,.16);
+}
+
+.info-card h3 {
+  font-size:1.08rem;
+  margin-bottom:8px;
+  color:#efdcf8;
+}
+
+.info-card p {
+  font-size:.98rem;
+  color:var(--muted);
+}
+
+.info-card a {overflow-wrap:anywhere}
+
+/* RECOGNITION */
+
+.rec-head {
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-bottom:6px;
+}
+
+.rec-num {
+  font:800 1.1rem 'Roboto Mono',monospace;
+  color:#d95cff;
+  letter-spacing:.08em;
+}
+
+.rec-title {
+  font-size:clamp(1.6rem,2.6vw,2.15rem);
+  color:#fff;
+  line-height:1.15;
+}
+
+.rec-disclaimer {
+  color:#bba8c7;
+  font-size:.94rem;
+  margin:12px 0 30px;
+  max-width:80ch;
+}
+
+.rec-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:14px;
+}
+
+.rec-card {
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  border:1px solid #4a2c5e;
+  border-radius:12px;
+  padding:16px 18px;
+  background:rgba(31,12,47,.55);
+  transition:all .3s ease;
+}
+
+.rec-card:hover {
+  transform:translateY(-5px);
+  border-color:#c44df0;
+  box-shadow:0 10px 25px rgba(176,32,224,.14);
+}
+
+.rec-card .idx {
+  font:500 .86rem 'Roboto Mono',monospace;
+  color:#d99af5;
+  min-width:2.2em;
+  padding-top:3px;
+}
+
+.rec-card h3 {
+  font-size:1.06rem;
+  color:#f0dafa;
+  margin-bottom:3px;
+  line-height:1.3;
+}
+
+.rec-card .sub {
+  font-size:.9rem;
+  color:var(--muted);
+}
+
+.rec-honors {
+  margin-top:26px;
+  border:1px solid #c44df0;
+  border-radius:12px;
+  padding:18px 20px;
+  background:linear-gradient(110deg,rgba(176,32,224,.16),rgba(31,12,47,.55));
+  box-shadow:0 0 30px rgba(176,32,224,.12);
+}
+
+.rec-honors .idx {
+  font:.86rem 'Roboto Mono',monospace;
+  color:#e4b4ff;
+  text-transform:uppercase;
+}
+
+.rec-honors h3 {
+  font-size:1.12rem;
+  color:#fff;
+  margin:6px 0 3px;
+}
+
+.rec-honors .sub {
+  font-size:.95rem;
+  color:var(--muted);
+}
+
+/* CERTIFICATIONS */
+
+.cert-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+}
+
+.cert {
+  border:1px solid #4a2c5e;
+  border-radius:10px;
+  padding:16px 18px;
+  background:rgba(31,12,47,.5);
+  transition:all .3s ease;
+}
+
+.cert:hover {
+  transform:translateY(-5px);
+  border-color:#c44df0;
+  box-shadow:0 10px 25px rgba(176,32,224,.12);
+}
+
+.cert h3 {
+  font-size:1rem;
+  color:#efdcf8;
+  line-height:1.35;
+}
+
+.cert .issuer {
+  color:var(--muted);
+  font-size:.92rem;
+  margin-top:3px;
+}
+
+.cert .date {
+  color:#d99af5;
+  font:.82rem 'Roboto Mono',monospace;
+  margin-top:6px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+
+.contact-grid .field {
+  color:#c49bd7;
+  font:.82rem 'Roboto Mono',monospace;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-top:14px;
+}
+
+.contact-grid .field:first-child {margin-top:0}
+
+.contact-grid .value {
+  margin-top:4px;
+  overflow-wrap:anywhere;
+  font-size:1rem;
+}
+
+.contact-item {
+  padding:18px;
+  border:1px solid #4a2c5e;
+  border-radius:10px;
+  background:rgba(31,12,47,.4);
+}
+
+footer {
+  padding:26px 0;
+  color:#bba8c7;
+  font-size:.9rem;
+  text-align:center;
+  border-top:1px solid rgba(176,32,224,.2);
+}
+
+/* ANIMATION EFFECTS */
+
+@keyframes particleDrift {
+  from {background-position:0 0}
+  to {background-position:220px 220px}
+}
+
+@keyframes glowPulse {
+  from {opacity:.45;transform:scale(.9)}
+  to {opacity:1;transform:scale(1.15)}
+}
+
+@keyframes statusPulse {
+  0%,100% {opacity:1;box-shadow:0 0 12px #d95cff}
+  50% {opacity:.4;box-shadow:0 0 3px #d95cff}
+}
+
+@keyframes scan {
+  0% {top:-100%}
+  100% {top:150%}
+}
+
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(28px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.hero-copy {
+  animation:fadeUp .9s ease both;
+}
+
+.terminal {
+  animation:fadeUp 1.1s ease .15s both;
+}
+
+.stat {
+  animation:fadeUp .7s ease both;
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:980px) {
+  nav .wrap {
+    align-items:flex-start;
+    padding:16px 0;
+    flex-direction:column;
+  }
+
+  nav ul {justify-content:flex-start}
+
+  .hero-grid {grid-template-columns:1fr}
+
+  .terminal {
+    justify-self:start;
+    max-width:720px;
+  }
+
+  .hero {padding-top:55px}
+  .stat-row {margin-top:38px}
+}
+
+@media(max-width:620px) {
+  .wrap {width:min(100% - 36px,var(--max))}
+  nav ul {gap:10px 16px}
+  nav ul a {font-size:.85rem}
+  .hero {padding:44px 0}
+  .hero h1 {font-size:2.8rem}
+  .hero .role {font-size:1rem}
+  .terminal {padding:18px;font-size:.8rem}
+  .stat-row {gap:20px 30px}
+  .stat {min-width:115px}
+  section {padding:54px 0}
+  .rec-grid {grid-template-columns:1fr}
+}
 </style>
-  <link rel="stylesheet" href="animation.css">
 </head>
-  <script src="animation.js"></script>
+
 <body>
 
 <nav>
   <div class="wrap">
-    <div class="brand">VT<span>_SEC</span> /&gt;</div>
+    <a class="brand" href="#home">VT<span>_SEC</span> /&gt;</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -66,42 +851,51 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="home">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
         <div class="status mono">VETRI TEC SOLUTIONS // CYBERSECURITY RESEARCH</div>
         <h1>Theepika <span>Jayasekaran</span></h1>
         <div class="role mono">Founder &amp; CEO · Cybersecurity Researcher · Ethical Hacker · CHFI</div>
-        <p class="lede">Cybersecurity professional with 14+ years of experience in VAPT, digital forensics, incident response and ethical hacking. Founder of Vetri Tec Solutions, training 12,000+ learners and professionals while helping organisations strengthen their security posture.</p>
+        <p class="lede">
+          Cybersecurity professional with 14+ years of experience in VAPT,
+          digital forensics, incident response and ethical hacking. Founder of
+          Vetri Tec Solutions, training 14,000+ learners and professionals
+          while helping organisations strengthen their security posture.
+        </p>
         <div class="cta-row">
           <a class="btn primary" href="mailto:info@vetritec.com">✉ Contact for Collaboration</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/theepika-jayasekaran-a3184661/" target="_blank" rel="noopener">↗ LinkedIn Profile</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/theepika-jayasekaran-a3184661/" target="_blank" rel="noopener noreferrer">↗ LinkedIn Profile</a>
         </div>
       </div>
+
       <div class="terminal" aria-label="Cybersecurity profile terminal">
         <div class="terminal-top"><i></i><i></i><i></i></div>
         <div><span class="prompt">thee@vetritec:~$</span> whoami</div>
         <div class="output">Theepika Jayasekaran — Founder &amp; CEO, Vetri Tec Solutions</div>
+
         <div><span class="prompt">thee@vetritec:~$</span> cat profile.json</div>
         <div class="codebox">
           {<br>
           &nbsp; <span class="key">"experience"</span>: <span class="value">"14+ years in cybersecurity"</span>,<br>
-          &nbsp; <span class="key">"people_trained"</span>: <span class="value">"12,000+"</span>,<br>
+          &nbsp; <span class="key">"people_trained"</span>: <span class="value">"14,000+"</span>,<br>
           &nbsp; <span class="key">"specialities"</span>: <span class="value">"VAPT, Digital Forensics, IR"</span>,<br>
-          &nbsp; <span class="key">"recognition"</span>: <span class="value">"24 Hall of Fame + 1 Hall of Honors"</span><br>
+          &nbsp; <span class="key">"research"</span>: <span class="value">"Responsible Disclosure"</span><br>
           }
         </div>
+
         <div><span class="prompt">thee@vetritec:~$</span> research --latest</div>
-        <div class="success">[✓] CVE-2026-56081 · Critical · CVSS 9.3</div>
-        <div class="success">[✓] Finder credit: Theeherbie · <a href="https://github.com/Cap-go/capgo.app/security/advisories/GHSA-j4cx-5pw6-5v5j" target="_blank" rel="noopener">View GitHub Advisory</a></div>
+        <div class="success">[✓] CVE-2026-56081</div>
+        <div class="success">[✓] Finder credit: Theeherbie · <a href="https://github.com/Cap-go/capgo.app/security/advisories/GHSA-j4cx-5pw6-5v5j" target="_blank" rel="noopener noreferrer">View GitHub Advisory</a></div>
       </div>
     </div>
+
     <div class="stat-row">
       <div class="stat"><div class="num">14+</div><div class="label">Years in cybersecurity</div></div>
-      <div class="stat"><div class="num">12,000+</div><div class="label">Learners &amp; professionals trained</div></div>
+      <div class="stat"><div class="num">14,000+</div><div class="label">Learners &amp; professionals trained</div></div>
       <div class="stat"><div class="num">30+</div><div class="label">Institutions reached</div></div>
-      <div class="stat"><div class="num">24</div><div class="label">Hall of Fame recognitions</div></div>
+      <div class="stat"><div class="num">Selected</div><div class="label">Hall of Fame recognitions</div></div>
       <div class="stat"><div class="num">1</div><div class="label">Hall of Honors recognition</div></div>
     </div>
   </div>
@@ -119,10 +913,10 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
       and ethical hacking practices.
     </p>
     <p>
-      She also serves as an Industry Expert Member on the Adhoc Board of Studies (Information
-      Technology) at Bharathiar University (CDOE), and is a recognized trainer across 30+
-      institutions in Tamil Nadu — with contributions acknowledged through 24 Hall of Fame
-      and 1 Hall of Honors recognition from organizations including NASA, WHO, Nokia, IBM,
+      She also serves as an Industry Expert Member on the Adhoc Board of Studies
+      (Information Technology) at Bharathiar University (CDOE), and is a recognized
+      trainer across 30+ institutions in Tamil Nadu. Her contributions have received
+      acknowledgements from organisations including NASA, WHO, Nokia, IBM,
       British Airways, TATA Motors, and Flipkart.
     </p>
     <div class="badge-row">
@@ -132,7 +926,12 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
       <span class="badge">SOC Analyst Foundation</span>
       <span class="badge">Certified Cyber Warrior</span>
     </div>
-    <p style="margin-top:18px;">Leadership &amp; community roles: <strong>OWASP Coimbatore Chapter Lead</strong> · <strong>Adhoc Board of Studies – Bharathiar University (CDOE)</strong> · <strong>Member, National Cyber Security Research Council (NCSRC)</strong>.</p>
+    <p style="margin-top:18px;">
+      Leadership &amp; community roles:
+      <strong>OWASP Coimbatore Chapter Lead</strong> ·
+      <strong>Adhoc Board of Studies – Bharathiar University (CDOE)</strong> ·
+      <strong>Member, National Cyber Security Research Council (NCSRC)</strong>.
+    </p>
   </div>
 </section>
 
@@ -140,6 +939,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
   <div class="wrap">
     <h2>Skills</h2>
     <p class="section-sub">Areas of expertise, plus the tools used day to day.</p>
+
     <div class="skills-groups">
       <div class="skill-group">
         <h3>Areas of Expertise</h3>
@@ -153,6 +953,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
           <span class="tag">Corporate Training</span>
         </div>
       </div>
+
       <div class="skill-group">
         <h3>VAPT Tools</h3>
         <div class="tag-list">
@@ -164,6 +965,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
           <span class="tag">Dirsearch</span>
         </div>
       </div>
+
       <div class="skill-group">
         <h3>Forensics</h3>
         <div class="tag-list">
@@ -173,6 +975,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
           <span class="tag">Magnet AXIOM</span>
         </div>
       </div>
+
       <div class="skill-group">
         <h3>Networking</h3>
         <div class="tag-list">
@@ -181,6 +984,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
           <span class="tag">Netcat</span>
         </div>
       </div>
+
       <div class="skill-group">
         <h3>Recon &amp; OSINT</h3>
         <div class="tag-list">
@@ -190,6 +994,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
           <span class="tag">SpiderFoot</span>
         </div>
       </div>
+
       <div class="skill-group">
         <h3>Programming &amp; Cloud</h3>
         <div class="tag-list">
@@ -200,6 +1005,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
           <span class="tag">Azure Security Testing</span>
         </div>
       </div>
+
       <div class="skill-group">
         <h3>Reporting</h3>
         <div class="tag-list">
@@ -221,13 +1027,17 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
       <h3>1-Month Intensive VAPT Syllabus</h3>
       <p>Designed and created a condensed, hands-on curriculum covering vulnerability assessment and penetration testing fundamentals through to applied practice.</p>
     </div>
+
     <div class="project">
-      <h3>"Zero to Hero in Cybersecurity" Bootcamp</h3>
+      <h3>Zero to Hero in Cybersecurity Bootcamp</h3>
       <p>Organized and ran an end-to-end bootcamp taking learners from cybersecurity fundamentals to job-ready practical skills.</p>
     </div>
+
     <div class="project">
       <h3>Author, Cybersecurity Awareness &amp; Ethical Hacking</h3>
-      <p>Published author on cybersecurity awareness and ethical hacking. Author profile: <a href="https://notionpress.com/author/913540#">notionpress.com/author/913540</a></p>
+      <p>Published author on cybersecurity awareness and ethical hacking. Author profile:
+        <a href="https://notionpress.com/author/913540#">Notion Press</a>.
+      </p>
     </div>
   </div>
 </section>
@@ -236,13 +1046,18 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
   <div class="wrap">
     <h2>Security Research &amp; Responsible Disclosure</h2>
     <p class="section-sub">Published vulnerability research with public recognition in the official GitHub Security Advisory.</p>
+
     <div class="project">
       <h3>CVE-2026-56081 — Critical Authentication Logic Flaw</h3>
       <p>Identified and reported a 2FA misconfiguration in Cap-go that could allow an attacker to register an account using a victim's unverified email address, configure two-factor authentication, and lock the legitimate email owner out of the account.</p>
       <p><strong>Recognition:</strong> The official advisory credits <strong>Theepika J</strong> as the reporter and <strong>Theeherbie</strong> as the finder.</p>
       <p><strong>Severity:</strong> Critical · <strong>CVSS v4:</strong> 9.3 · <strong>CVSS v3.1:</strong> 9.1</p>
       <p><strong>Affected versions:</strong> Cap-go before 12.128.2 · <strong>Patched version:</strong> 12.128.2</p>
-      <p><a href="https://github.com/Cap-go/capgo.app/security/advisories/GHSA-j4cx-5pw6-5v5j" target="_blank" rel="noopener noreferrer">View the official GitHub Security Advisory (GHSA-j4cx-5pw6-5v5j)</a></p>
+      <p>
+        <a href="https://github.com/Cap-go/capgo.app/security/advisories/GHSA-j4cx-5pw6-5v5j" target="_blank" rel="noopener noreferrer">
+          View official GitHub Security Advisory
+        </a>
+      </p>
     </div>
   </div>
 </section>
@@ -251,22 +1066,25 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
   <div class="wrap">
     <h2>Experience</h2>
     <div class="timeline">
+
       <div class="timeline-item">
         <h3>Founder &amp; CEO</h3>
         <div class="org">Vetri Tec Solutions — Coimbatore, Tamil Nadu</div>
         <div class="dates">Oct 2020 – Present</div>
         <ul>
           <li>Deliver Vulnerability Assessment &amp; Penetration Testing (VAPT) services for startups and SMEs.</li>
-          <li>Trained 12,000+ students, professionals, and law enforcement personnel across Tamil Nadu.</li>
+          <li>Trained 14,000+ students, professionals, and law enforcement personnel.</li>
           <li>Provide expert consultation in forensic investigations and corporate cybersecurity programs.</li>
           <li>Mentor students and researchers in bug bounty and ethical hacking practices.</li>
         </ul>
       </div>
+
       <div class="timeline-item">
         <h3>Industry Expert Member — Adhoc Board of Studies (Information Technology)</h3>
         <div class="org">Bharathiar University (CDOE)</div>
         <div class="dates">Ongoing</div>
       </div>
+
       <div class="timeline-item">
         <h3>IT Infrastructure &amp; Development</h3>
         <div class="org">HCL Technologies &amp; NDOT Technologies</div>
@@ -276,6 +1094,7 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
           <li>Gained early exposure to cybersecurity practices.</li>
         </ul>
       </div>
+
     </div>
   </div>
 </section>
@@ -283,58 +1102,66 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
 <section id="certifications">
   <div class="wrap">
     <h2>Education &amp; Certifications</h2>
-    <p class="section-sub">Master's in Information Technology, Bharathiar University, Coimbatore · Bachelor's in Computer Science, Kongunadu Arts and Science College, Coimbatore</p>
+    <p class="section-sub">
+      Master's in Information Technology, Bharathiar University, Coimbatore ·
+      Bachelor's in Computer Science, Kongunadu Arts and Science College, Coimbatore
+    </p>
+
     <div class="cert-list">
       <div class="cert">
         <h3>Computer Hacking Forensic Investigator (CHFI)</h3>
         <div class="issuer">EC-Council</div>
         <div class="date">Mar 2025</div>
       </div>
+
       <div class="cert">
         <h3>CHFI Course</h3>
         <div class="issuer">IIT Kanpur</div>
         <div class="date">Jan 2024</div>
       </div>
+
       <div class="cert">
         <h3>Network Security</h3>
-        <div class="issuer"></div>
         <div class="date">Aug 2023</div>
       </div>
+
       <div class="cert">
         <h3>Web Application Hacking &amp; Bug Bounty</h3>
-        <div class="issuer"></div>
         <div class="date">Aug 2023</div>
       </div>
+
       <div class="cert">
         <h3>Incident Management Response in Cloud Security</h3>
         <div class="issuer">U.S. DHS</div>
         <div class="date">Jun 2023</div>
       </div>
+
       <div class="cert">
         <h3>SOC Analyst Foundation</h3>
         <div class="issuer">SIEM XPERT</div>
         <div class="date">Apr 2023</div>
       </div>
+
       <div class="cert">
         <h3>Certified Cyber Warrior</h3>
-        <div class="issuer"></div>
         <div class="date">May 2022</div>
       </div>
+
       <div class="cert">
         <h3>Digital Forensics &amp; Cyber Crime Investigation</h3>
-        <div class="issuer"></div>
         <div class="date">Jan 2022</div>
       </div>
+
       <div class="cert">
         <h3>Data Science with Python</h3>
-        <div class="issuer"></div>
         <div class="date">2018</div>
       </div>
+
       <div class="cert">
         <h3>CCNA</h3>
-        <div class="issuer"></div>
         <div class="date">2017</div>
       </div>
+
       <div class="cert">
         <h3>CEH</h3>
         <div class="issuer">Ankit Fadia</div>
@@ -350,11 +1177,17 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
       <span class="rec-num">03 /</span>
       <h2 class="rec-title">Recognition</h2>
     </div>
-    <p class="section-sub">Research that earns trust and recognition. Selected organisations that have acknowledged security research contributions.</p>
-    <p class="rec-disclaimer">Recognition does not imply endorsement or employment.</p>
+
+    <p class="section-sub">
+      Research that earns trust and recognition. Selected organisations
+      that have acknowledged security research contributions.
+    </p>
+
+    <p class="rec-disclaimer">
+      Recognition does not imply endorsement or employment.
+    </p>
 
     <div class="rec-grid">
-<!-- CHUNK 1 END -->
       <div class="rec-card"><span class="idx">01</span><div><h3>State Bank of India Card</h3><div class="sub">SBI Card and Payment Services Limited</div></div></div>
       <div class="rec-card"><span class="idx">02</span><div><h3>ClearTax</h3><div class="sub">Security research acknowledgement</div></div></div>
       <div class="rec-card"><span class="idx">03</span><div><h3>DTDC</h3><div class="sub">Security research acknowledgement</div></div></div>
@@ -378,42 +1211,47 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
       <div class="rec-card"><span class="idx">21</span><div><h3>Unilever</h3><div class="sub">Security research acknowledgement</div></div></div>
       <div class="rec-card"><span class="idx">22</span><div><h3>COSTCO</h3><div class="sub">Security research acknowledgement</div></div></div>
       <div class="rec-card"><span class="idx">23</span><div><h3>TMF Group</h3><div class="sub">Security research acknowledgement</div></div></div>
-      <div class="rec-card"><span class="idx">24</span><div><h3>NASA</h3><div class="sub">Placeholder — replace with your 24th organisation</div></div></div>
     </div>
 
     <div class="rec-honors">
       <div class="idx">Hall of Honors</div>
       <h3>Philips</h3>
-      <div class="sub">Hall of Honors recognition — 1 total</div>
+      <div class="sub">Hall of Honors recognition</div>
     </div>
   </div>
 </section>
-<!-- CHUNK 2 END -->
-  <section id="media">
+
+<section id="media">
   <div class="wrap">
     <h2>Recognition &amp; Media</h2>
     <p class="section-sub">Hall of Fame acknowledgments and press coverage.</p>
+
     <div class="card-grid">
       <div class="info-card">
-        <h3>24 Hall of Fame Recognitions</h3>
+        <h3>Hall of Fame Recognitions</h3>
         <p>Security research acknowledgements from organisations including SBI Card, ClearTax, DTDC, Dabur India, Zerodha, Quickwork, Sir Ganga Ram Hospital, Orient Electric, Quantiphi, TATA Motors, DS Group, BrandMuscle, Flipkart, WHO, Nokia, IBM, British Airways, Think Future Technologies, 2C2P, NASA, Unilever, COSTCO, and TMF Group.</p>
       </div>
+
       <div class="info-card">
-        <h3>1 Hall of Honors Recognition</h3>
+        <h3>Hall of Honors Recognition</h3>
         <p>Philips.</p>
       </div>
+
       <div class="info-card">
         <h3>Recognized Trainer</h3>
         <p>Delivered cybersecurity training across 30+ institutions in Tamil Nadu.</p>
       </div>
+
       <div class="info-card">
         <h3>Sona FM — Cybersecurity Awareness Series</h3>
         <p>Featured across a 2+ month Sona FM radio series on cybersecurity awareness.</p>
       </div>
+
       <div class="info-card">
         <h3>Webinars</h3>
         <p>Hosted sessions on digital privacy, mobile security, and online scams.</p>
       </div>
+
       <div class="info-card">
         <h3>Press Coverage</h3>
         <p>Featured in Pirpagal News and Afternoon (English e-paper).</p>
@@ -425,21 +1263,26 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
 <section id="contact" style="border-bottom:none;">
   <div class="wrap">
     <h2>Contact</h2>
-    <p class="section-sub">Reach out for VAPT engagements, forensic consultation, or training.</p>
+    <p class="section-sub">
+      Reach out for VAPT engagements, forensic consultation, or training.
+    </p>
+
     <div class="contact-grid">
-      <div>
+      <div class="contact-item">
         <div class="field">Email</div>
         <div class="value"><a href="mailto:info@vetritec.com">info@vetritec.com</a></div>
         <div class="field">Phone</div>
         <div class="value">+91 8300309337 · +91 9566919874</div>
       </div>
-      <div>
+
+      <div class="contact-item">
         <div class="field">Website</div>
         <div class="value"><a href="https://vetritec.com">vetritec.com</a></div>
         <div class="field">LinkedIn</div>
         <div class="value"><a href="https://www.linkedin.com/in/theepika-jayasekaran-a3184661/">theepika-jayasekaran</a></div>
       </div>
-      <div>
+
+      <div class="contact-item">
         <div class="field">Instagram</div>
         <div class="value"><a href="https://www.instagram.com/theepikajayasekaran/">@theepikajayasekaran</a></div>
         <div class="field">Facebook</div>
@@ -451,10 +1294,12 @@ section{padding:76px 0;border-bottom:1px solid rgba(176,32,224,.22);background:l
 
 <footer>
   <div class="wrap">
-    © 2026 Theepika Jayasekaran. Built with plain HTML/CSS, hosted on GitHub Pages.
+    © 2026 Theepika Jayasekaran. Built with HTML, CSS &amp; JavaScript. Hosted on GitHub Pages.
   </div>
 </footer>
+
+<!-- JavaScript must be loaded after the page content -->
 <script src="animation.js"></script>
+
 </body>
 </html>
-      
