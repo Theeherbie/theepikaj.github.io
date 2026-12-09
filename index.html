@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <!-- Animation stylesheet: keep outside the style tag -->
-<link rel="stylesheet" href="animation.css">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100020">
@@ -795,98 +795,16 @@ footer {
 
 /* RESPONSIVE */
 
-/* ==========================================
-   VETRI TEC - FULL PAGE ANIMATED WAVE
-========================================== */
-
-html,
-body {
-    background: #090713 !important;
-    color: #f5f1ff;
-}
-
-body {
-    position: relative;
-    isolation: isolate;
-}
-
-html, body {
-    background: transparent;
-}
-
-body {
-    position: relative;
-    isolation: isolate;
-}
-
-#vt-wave-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.5;
-}
-
-body > :not(#vt-wave-background) {
-    position: relative;
-    z-index: 1;
-}
-/* Allow wave to show through the hero */
-.hero {
-    background: linear-gradient(
-        115deg,
-        rgba(16, 0, 32, 0.68),
-        rgba(16, 5, 29, 0.55),
-        rgba(9, 0, 20, 0.68)
-    ) !important;
-}
-
-/* Transparent section backgrounds */
-section {
-    background: rgba(9, 7, 19, 0.48) !important;
-}
-
-/* Preserve readable panels */
-.terminal,
-.info-card,
-.rec-card,
-.cert,
-.contact-item {
-    backdrop-filter: blur(8px);
-}
-
-/* Keep headings and highlighted name readable */
-.hero h1 {
-    color: #ffffff !important;
-}
-
-.hero h1 span {
-    background: linear-gradient(
-        100deg,
-        #d95cff,
-        #a62be0,
-        #ed4aa6,
-        #59e4e5
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-}
-
-/* Remove old static dot pattern */
-.hero::before {
-    display: none;
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    #vt-wave-background {
-        display: none;
-    }
-}
+/* Full-page cybersecurity network */
+html { background: #090713; }
+body { background: #090713; isolation: isolate; }
+#vt-wave-background { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9; }
+body > header, body > section, body > footer { position: relative; z-index: 1; }
+body > nav { position: sticky; top: 0; z-index: 100; }
+.hero { background: radial-gradient(ellipse at 12% 48%, rgba(176,32,224,.12), transparent 60%); }
+.hero::before { display: none; }
+section { background: rgba(9,7,19,.12); }
+@media (prefers-reduced-motion: reduce) { #vt-wave-background { opacity: .55; } }
 @media (max-width: 900px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -945,37 +863,7 @@ section {
     grid-template-columns: 1fr;
   }
 }
-  /* Cybersecurity animated background */
-html {
-    background: #090311;
-}
-
-body {
-    isolation: isolate;
-    background: transparent;
-}
-
-#vt-wave-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.48;
-}
-
-body > :not(#vt-wave-background) {
-    position: relative;
-    z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #vt-wave-background {
-        opacity: 0.15;
-    }
-}
-</style>
+  </style>
 </head>
 
 <body>
@@ -1445,6 +1333,115 @@ body > :not(#vt-wave-background) {
 </footer>
 
 <!-- JavaScript must be loaded after the page content -->
-<script src="animation.js"></script>
+<script>
+
+(() => {
+    const canvas = document.getElementById("vt-wave-background");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width, height, particles = [];
+    let animationFrame;
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const colors = [
+        "174, 0, 255",
+        "211, 45, 255",
+        "0, 220, 255"
+    ];
+
+    function resize() {
+        cancelAnimationFrame(animationFrame);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(
+            150,
+            Math.floor((width * height) / 8500)
+        );
+
+        particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: (Math.random() - 0.5) * 0.65,
+            radius: Math.random() * 2 + 1.1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        draw();
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach((p, i) => {
+            if (!reducedMotion) {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+            }
+
+            // Glowing network nodes
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${p.color}, 0.9)`;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = `rgba(${p.color}, 0.8)`;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Connections between nearby nodes
+            for (let j = i + 1; j < particles.length; j++) {
+                const q = particles[j];
+                const dx = p.x - q.x;
+                const dy = p.y - q.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 190) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.strokeStyle =
+                        `rgba(160, 65, 255, ${0.65 * (1 - distance / 190)})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+        });
+
+        if (!reducedMotion && !document.hidden) {
+            animationFrame = requestAnimationFrame(draw);
+        }
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            cancelAnimationFrame(animationFrame);
+        } else if (!reducedMotion) {
+            cancelAnimationFrame(animationFrame);
+            draw();
+        }
+    });
+})();
+
+</script>
 </body>
 </html>
