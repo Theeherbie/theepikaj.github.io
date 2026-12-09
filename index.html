@@ -863,7 +863,66 @@ section { background: rgba(9,7,19,.12); }
     grid-template-columns: 1fr;
   }
 }
-  </style>
+
+/* Certification badges */
+#about .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+#about .badge {
+    height: auto;
+    align-self: center;
+    padding: 7px 12px;
+}
+
+/* Leadership section */
+.leadership-section {
+    display: block;
+    width: 100%;
+    max-width: 950px;
+    margin-top: 35px;
+}
+
+.leadership-section h3 {
+    color: #d99af5;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+}
+
+.leadership-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    background: rgba(31, 12, 47, 0.75);
+    border: 1px solid #55316c;
+    border-left: 3px solid #d95cff;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.leadership-card strong {
+    color: #ffffff;
+    font-size: 1.05rem;
+}
+
+.leadership-card span {
+    color: #d7a2ed;
+    font-size: 0.92rem;
+}
+
+.leadership-card:hover {
+    transform: translateX(5px);
+    border-color: #d95cff;
+    box-shadow: 0 0 20px rgba(176, 32, 224, 0.2);
+}
+</style>
 </head>
 
 <body>
@@ -953,22 +1012,32 @@ section { background: rgba(9,7,19,.12); }
       acknowledgements from organisations including NASA, WHO, Nokia, IBM,
       British Airways, TATA Motors, and Flipkart.
     </p>
-    <div class="badge-row">
-      <span class="badge">CHFI</span>
-      <span class="badge">CEH</span>
-      <span class="badge">CCNA</span>
-      <span class="badge">SOC Analyst Foundation</span>
-      <span class="badge">Certified Cyber Warrior</span>
-   <div style="margin-top:28px;">
-  <h3 style="color:#d99af5; margin-bottom:15px;">
-    Leadership &amp; Community Roles
-  </h3>
+  
+<div class="badge-row">
+  <span class="badge">CHFI</span>
+  <span class="badge">CEH</span>
+  <span class="badge">CCNA</span>
+  <span class="badge">SOC Analyst Foundation</span>
+  <span class="badge">Certified Cyber Warrior</span>
+</div>
 
-  <ul style="list-style:none; padding:0; line-height:2.2;">
-    <li>◆ <strong>OWASP Coimbatore Chapter Lead</strong></li>
-    <li>◆ <strong>Adhoc Board of Studies – Bharathiar University (CDOE)</strong></li>
-    <li>◆ <strong>Member, National Cyber Security Research Council (NCSRC)</strong></li>
-  </ul>
+<div class="leadership-section">
+  <h3>Leadership &amp; Community Roles</h3>
+
+  <div class="leadership-card">
+    <strong>OWASP Coimbatore Chapter</strong>
+    <span>Chapter Lead</span>
+  </div>
+
+  <div class="leadership-card">
+    <strong>Bharathiar University (CDOE)</strong>
+    <span>Industry Expert Member · Adhoc Board of Studies</span>
+  </div>
+
+  <div class="leadership-card">
+    <strong>National Cyber Security Research Council (NCSRC)</strong>
+    <span>Member</span>
+  </div>
 </div>
 
 </section>
