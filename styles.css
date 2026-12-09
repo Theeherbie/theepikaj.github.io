@@ -80,3 +80,67 @@ section {
         display: none;
     }
 }
+/* VETRI TEC — FULL-PAGE ANIMATED SOUND WAVE */
+
+body {
+    background: #080012;
+}
+
+/* Animated background */
+#vt-wave-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+/* Keep page content above the wave */
+nav,
+header,
+section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Restore Theepika's name in white */
+.hero h1 {
+    color: #ffffff !important;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #d95cff, #a62be0, #e5b5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Let the background animation remain visible */
+.hero {
+    background: linear-gradient(
+        115deg,
+        rgba(16,0,32,.72),
+        rgba(9,0,20,.68)
+    );
+}
+
+.hero:before {
+    display: none;
+}
+
+section {
+    background: linear-gradient(
+        180deg,
+        rgba(28,9,43,.28),
+        rgba(8,0,18,.15)
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #vt-wave-background {
+        display: none;
+    }
+}
