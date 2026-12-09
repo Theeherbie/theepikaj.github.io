@@ -886,7 +886,64 @@ section {
         display: none;
     }
 }
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
 
+  .terminal {
+    justify-self: stretch;
+    max-width: 100%;
+  }
+
+  nav .wrap {
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  nav ul {
+    gap: 10px 15px;
+  }
+
+  nav ul a {
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .terminal {
+    padding: 16px;
+    font-size: 0.78rem;
+  }
+
+  .stat-row {
+    gap: 20px;
+  }
+
+  .rec-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 
