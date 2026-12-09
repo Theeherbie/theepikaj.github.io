@@ -814,23 +814,29 @@ body {
     isolation: isolate;
 }
 
-/* Animated canvas */
-#vt-wave-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
+html, body {
+    background: transparent;
 }
 
-/* Keep page content above the canvas */
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+#vt-wave-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
 body > :not(#vt-wave-background) {
     position: relative;
     z-index: 1;
 }
-
 /* Allow wave to show through the hero */
 .hero {
     background: linear-gradient(
