@@ -863,7 +863,151 @@ section { background: rgba(9,7,19,.12); }
     grid-template-columns: 1fr;
   }
 }
-  </style>
+
+/* Certification badges */
+#about .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+#about .badge {
+    height: auto;
+    align-self: center;
+    padding: 7px 12px;
+}
+
+/* Leadership section */
+.leadership-section {
+    display: block;
+    width: 100%;
+    max-width: 950px;
+    margin-top: 35px;
+}
+
+.leadership-section h3 {
+    color: #d99af5;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+}
+
+.leadership-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    background: rgba(31, 12, 47, 0.75);
+    border: 1px solid #55316c;
+    border-left: 3px solid #d95cff;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.leadership-card strong {
+    color: #ffffff;
+    font-size: 1.05rem;
+}
+
+.leadership-card span {
+    color: #d7a2ed;
+    font-size: 0.92rem;
+}
+
+.leadership-card:hover {
+    transform: translateX(5px);
+    border-color: #d95cff;
+    box-shadow: 0 0 20px rgba(176, 32, 224, 0.2);
+}
+  
+/* MEDIA & PRESS COVERAGE */
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.media-card {
+    padding: 30px;
+    border: 1px solid #55316c;
+    border-radius: 16px;
+    background: rgba(27, 8, 45, 0.78);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-6px);
+    border-color: #d95cff;
+    box-shadow: 0 0 30px rgba(176, 32, 224, 0.22);
+}
+
+.media-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.media-category {
+    color: #d99af5;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.media-card h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+}
+
+.media-card p {
+    color: #d0bfd9;
+    line-height: 1.8;
+}
+
+.media-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.media-btn {
+    display: inline-flex;
+    padding: 10px 16px;
+    border: 1px solid #b020e0;
+    border-radius: 7px;
+    background: rgba(176, 32, 224, 0.12);
+    color: #e5b5ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.media-btn:hover {
+    background: #b020e0;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 0 18px rgba(176, 32, 224, 0.4);
+}
+
+@media (max-width: 768px) {
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-card {
+        padding: 22px;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -889,7 +1033,7 @@ section { background: rgba(9,7,19,.12); }
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="status mono">VETRI TEC SOLUTIONS // CYBERSECURITY RESEARCH</div>
+        <div class="status mono">VETRI TEC SOLUTIONS / CYBERSECURITY RESEARCHER / DIGITAL FORENSIC INVESTIGATOR</div>
         <h1>Theepika <span>Jayasekaran</span></h1>
         <div class="role mono">Founder &amp; CEO · Cybersecurity Researcher · Ethical Hacker · CHFI</div>
         <p class="lede">
@@ -953,20 +1097,34 @@ section { background: rgba(9,7,19,.12); }
       acknowledgements from organisations including NASA, WHO, Nokia, IBM,
       British Airways, TATA Motors, and Flipkart.
     </p>
-    <div class="badge-row">
-      <span class="badge">CHFI</span>
-      <span class="badge">CEH</span>
-      <span class="badge">CCNA</span>
-      <span class="badge">SOC Analyst Foundation</span>
-      <span class="badge">Certified Cyber Warrior</span>
-    </div>
-    <p style="margin-top:18px;">
-      Leadership &amp; community roles:
-      <strong>OWASP Coimbatore Chapter Lead</strong> ·
-      <strong>Adhoc Board of Studies – Bharathiar University (CDOE)</strong> ·
-      <strong>Member, National Cyber Security Research Council (NCSRC)</strong>.
-    </p>
+  
+<div class="badge-row">
+  <span class="badge">CHFI</span>
+  <span class="badge">CEH</span>
+  <span class="badge">CCNA</span>
+  <span class="badge">SOC Analyst Foundation</span>
+  <span class="badge">Certified Cyber Warrior</span>
+</div>
+
+<div class="leadership-section">
+  <h3>Leadership &amp; Community Roles</h3>
+
+  <div class="leadership-card">
+    <strong>OWASP Coimbatore Chapter</strong>
+    <span>Chapter Lead</span>
   </div>
+
+  <div class="leadership-card">
+    <strong>Bharathiar University (CDOE)</strong>
+    <span>Industry Expert Member · Adhoc Board of Studies</span>
+  </div>
+
+  <div class="leadership-card">
+    <strong>National Cyber Security Research Council (NCSRC)</strong>
+    <span>Member</span>
+  </div>
+</div>
+
 </section>
 
 <section id="skills">
@@ -1255,41 +1413,64 @@ section { background: rgba(9,7,19,.12); }
   </div>
 </section>
 
+
 <section id="media">
   <div class="wrap">
-    <h2>Recognition &amp; Media</h2>
-    <p class="section-sub">Hall of Fame acknowledgments and press coverage.</p>
 
-    <div class="card-grid">
-      <div class="info-card">
-        <h3>Hall of Fame Recognitions</h3>
-        <p>Security research acknowledgements from organisations including SBI Card, ClearTax, DTDC, Dabur India, Zerodha, Quickwork, Sir Ganga Ram Hospital, Orient Electric, Quantiphi, TATA Motors, DS Group, BrandMuscle, Flipkart, WHO, Nokia, IBM, British Airways, Think Future Technologies, 2C2P, NASA, Unilever, COSTCO, and TMF Group.</p>
-      </div>
+    <h2>Media &amp; Press Coverage</h2>
 
-      <div class="info-card">
-        <h3>Hall of Honors Recognition</h3>
-        <p>Philips.</p>
-      </div>
+    <p class="section-sub">
+      Cybersecurity awareness initiatives, radio appearances
+      and media features.
+    </p>
 
-      <div class="info-card">
-        <h3>Recognized Trainer</h3>
-        <p>Delivered cybersecurity training across 30+ institutions in Tamil Nadu.</p>
-      </div>
+    <div class="media-grid">
 
-      <div class="info-card">
+      <!-- Radio Appearance -->
+      <div class="media-card">
+        <div class="media-icon">🎙</div>
+        <div class="media-category">RADIO APPEARANCE</div>
+
         <h3>Sona FM — Cybersecurity Awareness Series</h3>
-        <p>Featured across a 2+ month Sona FM radio series on cybersecurity awareness.</p>
+
+        <p>
+          Featured in a two-month-plus radio series
+          dedicated to cybersecurity awareness,
+          digital safety and responsible online practices.
+        </p>
       </div>
 
-      <div class="info-card">
-        <h3>Webinars</h3>
-        <p>Hosted sessions on digital privacy, mobile security, and online scams.</p>
-      </div>
+      <!-- Press Coverage -->
+      <div class="media-card">
+        <div class="media-icon">📰</div>
+        <div class="media-category">MEDIA FEATURE</div>
 
-      <div class="info-card">
         <h3>Press Coverage</h3>
-        <p>Featured in Pirpagal News and Afternoon (English e-paper).</p>
+
+        <p>
+          Featured in Pirpagal News and Afternoon
+          (English e-paper).
+        </p>
+
+        <div class="media-links">
+
+          <a class="media-btn"
+             href="https://img1.wsimg.com/isteam/ip/e9a2522d-7390-45f4-8d65-940ad410adbe/WhatsApp%20Image%202025-05-27%20at%209.10.34%20PM%20(1).jpeg/:/"
+             target="_blank"
+             rel="noopener noreferrer">
+            View Press Feature 01 ↗
+          </a>
+
+          <a class="media-btn"
+             href="https://img1.wsimg.com/isteam/ip/e9a2522d-7390-45f4-8d65-940ad410adbe/WhatsApp%20Image%202025-05-27%20at%209.10.34%20PM.jpeg/:/"
+             target="_blank"
+             rel="noopener noreferrer">
+            View Press Feature 02 ↗
+          </a>
+
+        </div>
       </div>
+
     </div>
   </div>
 </section>
